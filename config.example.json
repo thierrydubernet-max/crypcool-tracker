@@ -1,0 +1,20 @@
+{
+  "thresholds": {
+    "BTC": {
+      "csv": "btc.csv",
+      "absolute_low": 50000,
+      "drop_vs_prev_day_pct": 5
+    },
+    "ETH": {
+      "csv": "eth.csv",
+      "absolute_low": 1500,
+      "drop_vs_prev_day_pct": 7
+    },
+    "VRO": {
+      "csv": "vro.csv",
+      "absolute_low": 100,
+      "drop_vs_prev_day_pct": 3
+    }
+  },
+  "resend_after_minutes": 60
+}
