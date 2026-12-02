@@ -72,7 +72,15 @@ def check_thresholds(config, data_dir, now):
         if abs_low is not None and price <= float(abs_low):
             alerts.append({
                 "asset": asset, "rule": "absolute_low",
-                "detail": f"cours {price:.2f} EUR <= seuil absolu {float(abs_low):.2f} EUR",
+                "detail": f"cours {price:.2f} EUR <= seuil bas {float(abs_low):.2f} EUR",
+                "price": price, "ts": ts,
+            })
+
+        abs_high = rules.get("absolute_high")
+        if abs_high is not None and price >= float(abs_high):
+            alerts.append({
+                "asset": asset, "rule": "absolute_high",
+                "detail": f"cours {price:.2f} EUR >= seuil haut {float(abs_high):.2f} EUR",
                 "price": price, "ts": ts,
             })
 
@@ -137,7 +145,7 @@ def build_email(alerts, sender, recipient, now):
 
     msg = EmailMessage()
     assets = ", ".join(sorted({a["asset"] for a in alerts}))
-    msg["Subject"] = f"[ALERTE] Seuil bas franchi - {assets} - {now.astimezone(PARIS).strftime('%d/%m/%Y %H:%M')}"
+    msg["Subject"] = f"[ALERTE] Seuil franchi - {assets} - {now.astimezone(PARIS).strftime('%d/%m/%Y %H:%M')}"
     msg["From"] = sender
     msg["To"] = recipient
     msg.set_content("\n".join(lines))
