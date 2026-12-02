@@ -3,16 +3,19 @@
     "BTC": {
       "csv": "btc.csv",
       "absolute_low": 50000,
+      "absolute_high": 80000,
       "drop_vs_prev_day_pct": 5
     },
     "ETH": {
       "csv": "eth.csv",
       "absolute_low": 1500,
+      "absolute_high": 3000,
       "drop_vs_prev_day_pct": 7
     },
     "VRO": {
       "csv": "vro.csv",
       "absolute_low": 100,
+      "absolute_high": 130,
       "drop_vs_prev_day_pct": 3
     }
   },

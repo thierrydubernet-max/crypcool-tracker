@@ -1,0 +1,4 @@
+# Planification du tracker crypcool (crontab -e)
+# Collecte toutes les 5 min + alerte toutes les 15 min, journaux dans le depot.
+*/5  * * * * /chemin/vers/crypcool-tracker/run.sh >> /chemin/vers/crypcool-tracker/cron.log 2>&1
+*/15 * * * * cd /chemin/vers/crypcool-tracker && python3 alert_agent.py --config config.json >> /chemin/vers/crypcool-tracker/agent.log 2>&1

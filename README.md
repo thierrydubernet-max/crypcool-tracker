@@ -51,20 +51,23 @@ python3 alert_agent.py --config config.json          # envoi reel
 python3 alert_agent.py --config config.json --dry-run # test sans email
 ```
 
-### Cron (exemples)
-
-```cron
-*/5  * * * * cd /workspace/crypcool-tracker && python3 scraper.py >> scraper.log 2>&1
-*/15 * * * * cd /workspace/crypcool-tracker && set -a && . ./.env && set +a && python3 alert_agent.py --config config.json >> agent.log 2>&1
-```
-
 ## Seuils configurables (config.json)
 
-Par actif, deux règles cumulables :
+Par actif, trois règles cumulables :
 
-- `absolute_low` : alerte si le cours actuel (EUR) est inférieur ou égal à ce niveau ;
+- `absolute_low` : alerte si le cours actuel (EUR) est inférieur ou égal à ce niveau (seuil bas) ;
+- `absolute_high` : alerte si le cours actuel (EUR) est supérieur ou égal à ce niveau (seuil haut) ;
 - `drop_vs_prev_day_pct` : alerte si le cours actuel baisse d'au moins ce pourcentage
   par rapport au dernier cours enregistré le jour précédent (Europe/Paris).
 
 `resend_after_minutes` : délai minimal entre deux envois pour la même alerte et le même jour
 (évite le spam ; l'état est conservé dans `state/alerts.json`).
+
+## Planification (cron)
+
+`run.sh` enchaîne la collecte puis l'agent (charge le `.env` si présent). Voir `crontab.example` :
+
+```cron
+*/5  * * * * /chemin/vers/crypcool-tracker/run.sh >> /chemin/vers/crypcool-tracker/cron.log 2>&1
+*/15 * * * * cd /chemin/vers/crypcool-tracker && python3 alert_agent.py --config config.json >> agent.log 2>&1
+```
