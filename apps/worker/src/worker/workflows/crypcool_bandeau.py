@@ -21,7 +21,9 @@ import io
 import json
 import os
 import re
-from datetime import timedelta
+from datetime import datetime, timedelta
+from datetime import timedelta as td
+from zoneinfo import ZoneInfo
 
 import pydantic
 
@@ -125,9 +127,6 @@ def evaluate_thresholds(
 ) -> tuple[list[Alert], dict]:
     """Fonction pure : seuils bas/hauts absolus et baisse vs veille. Renvoie les alertes
     nouvelles (non deja envoyees aujourd'hui selon l'etat) et l'etat mis a jour."""
-    from datetime import datetime, timedelta as td
-    from zoneinfo import ZoneInfo
-
     paris = ZoneInfo("Europe/Paris")
     now = datetime.fromisoformat(now_iso)
     today = now.astimezone(paris).date()
