@@ -21,9 +21,7 @@ import io
 import json
 import os
 import re
-from datetime import datetime, timedelta
-from datetime import timedelta as td
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
 
 import pydantic
 
@@ -125,12 +123,12 @@ def evaluate_thresholds(
     now_iso: str,
     resend_after_minutes: int,
 ) -> tuple[list[Alert], dict]:
-    """Fonction pure : seuils bas/hauts absolus et baisse vs veille. Renvoie les alertes
-    nouvelles (non deja envoyees aujourd'hui selon l'etat) et l'etat mis a jour."""
-    paris = ZoneInfo("Europe/Paris")
+    """Fonction pure : seuils bas/hauts absolus et baisse vs veille (dates en UTC,
+    le sandbox du SDK n'expose pas zoneinfo). Renvoie les alertes nouvelles (non deja
+    envoyees aujourd'hui selon l'etat) et l'etat mis a jour."""
     now = datetime.fromisoformat(now_iso)
-    today = now.astimezone(paris).date()
-    yesterday = today - td(days=1)
+    today = now.astimezone(timezone.utc).date()
+    yesterday = today - timedelta(days=1)
     fresh: list[Alert] = []
     new_state = dict(state)
     for asset, rules in thresholds.items():
@@ -147,9 +145,9 @@ def evaluate_thresholds(
         drop = rules.get("drop_vs_prev_day_pct")
         if drop is not None:
             hist = histories.get(asset, [])
-            prev_rows = [r for r in hist if datetime.fromisoformat(r["ts"]).astimezone(paris).date() == yesterday]
+            prev_rows = [r for r in hist if datetime.fromisoformat(r["ts"]).astimezone(timezone.utc).date() == yesterday]
             if not prev_rows:
-                prev_rows = [r for r in hist if datetime.fromisoformat(r["ts"]).astimezone(paris).date() < today]
+                prev_rows = [r for r in hist if datetime.fromisoformat(r["ts"]).astimezone(timezone.utc).date() < today]
             if prev_rows:
                 prev = max(prev_rows, key=lambda r: r["ts"])["price"]
                 if prev > 0:
